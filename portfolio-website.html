@@ -689,9 +689,135 @@ table.channels-table td:first-child{color:var(--accent-soft);font-family:'Fraunc
 @media(max-width:420px){.stats-grid{gap:10px}.stat{padding:16px 8px}.t-ctrl{gap:12px}footer{flex-wrap:wrap;gap:16px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.orb{display:none}}
 .hero{background:var(--glow)!important}
+
+/* ===== PAGE LOADER ===== */
+body.loading{ overflow:hidden; }
+
+.loader{
+  position:fixed; inset:0;
+  z-index:9999;
+  background: var(--bg-0);
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column;
+  gap:26px;
+  transition: opacity .8s ease, visibility .8s ease, transform .8s cubic-bezier(.65,0,.35,1);
+}
+.loader::before{
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(60% 50% at 50% 45%, rgba(139,107,240,0.30), transparent 70%);
+  pointer-events:none;
+}
+.loader.hide{
+  opacity:0;
+  visibility:hidden;
+  transform:scale(1.04);
+  pointer-events:none;
+}
+
+.loader-ring{
+  position:relative;
+  width:120px; height:120px;
+  display:grid; place-items:center;
+}
+.loader-ring::before,
+.loader-ring::after{
+  content:'';
+  position:absolute; inset:0;
+  border-radius:50%;
+  border:2px solid transparent;
+}
+.loader-ring::before{
+  border-top-color: var(--accent);
+  border-right-color: var(--accent-soft);
+  animation: loaderSpin 1.4s cubic-bezier(.6,.1,.4,.9) infinite;
+}
+.loader-ring::after{
+  inset:12px;
+  border-bottom-color: var(--accent-2);
+  border-left-color: rgba(139,107,240,.4);
+  animation: loaderSpin 2s linear infinite reverse;
+}
+@keyframes loaderSpin{ to{ transform:rotate(360deg); } }
+
+.loader-mono{
+  font-family:'Fraunces', Georgia, serif;
+  font-size:34px;
+  font-weight:600;
+  color: var(--text-hi);
+  letter-spacing:-.02em;
+  animation: loaderPulse 1.8s ease-in-out infinite;
+}
+.loader-mono em{ color: var(--accent-soft); font-style:italic; }
+@keyframes loaderPulse{
+  0%,100%{ opacity:.75; transform:scale(1); }
+  50%{ opacity:1; transform:scale(1.06); }
+}
+
+.loader-name{
+  font-family:'Fraunces', Georgia, serif;
+  font-size: clamp(20px, 4vw, 28px);
+  color: var(--text-hi);
+  font-weight:500;
+  text-align:center;
+  animation: fadeUp .9s ease both;
+}
+.loader-role{
+  margin-top:6px;
+  font-family:'Inter', sans-serif;
+  font-size:12.5px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color: var(--text-low);
+  text-align:center;
+  animation: fadeUp .9s ease .15s both;
+}
+
+.loader-bar{
+  width:min(220px, 56vw);
+  height:3px;
+  border-radius:3px;
+  background: rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.loader-bar span{
+  display:block;
+  height:100%;
+  width:0;
+  border-radius:3px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent-soft));
+  animation: loaderFill 3.4s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes loaderFill{ to{ width:100%; } }
+
+.loader-pct{
+  font-size:12.5px;
+  color: var(--text-low);
+  font-variant-numeric: tabular-nums;
+  letter-spacing:.08em;
+  margin-top:-14px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .loader-ring::before,.loader-ring::after,.loader-mono{ animation:none !important; }
+}
+
 </style>
 </head>
 <body>
+
+<!-- PAGE LOADER -->
+<div class="loader" id="loader" aria-live="polite" aria-label="Loading">
+  <div class="loader-ring">
+    <div class="loader-mono">A<em>S</em></div>
+  </div>
+  <div>
+    <div class="loader-name">Ashutosh Salunkhe</div>
+    <div class="loader-role">Video Editor · Videographer</div>
+  </div>
+  <div class="loader-bar"><span></span></div>
+  <div class="loader-pct" id="loaderPct">0%</div>
+</div>
 
 <div class="orb o1"></div><div class="orb o2"></div>
 <header>
@@ -724,9 +850,16 @@ table.channels-table td:first-child{color:var(--accent-soft);font-family:'Fraunc
   <div class="stack">
 
     <img src="Img/IndianFarmer.jpg" alt="Indian Farmer">
-    <img src="Img/DeshKaKisan.jpg" alt="Desh Ki Jaan Hamare Kisan">
-    <img src="Img/IntCoach.jpg" alt="Interior Coach">
-    <img src="Img/RushLane.jpg" alt="Rushlane">
+    <img src="Img/IntCoach.jpg" alt="IntCoach">
+    <img src="Img/AnandNanivadekar.jpeg" alt="Anand Nanivadekar">
+    <img src="Img/RushLane.png" alt="Rushlane">
+    <img src="Img/Pitambari.jpeg" alt="Pitambari">
+    <img src="Img/SheelaaMBajaj.jpeg" alt="SheelaaMBajaj">
+    <img src="Img/AshishDhakad.jpeg" alt="Ashish Dhakad">
+    <img src="Img/ShiftingGears.in.png" alt="Shifting Gears">
+    <img src="Img/DeshKaKisan.jpeg" alt="Desh Ki Jaan Hamare Kisan">
+
+
    
 
   </div>
@@ -881,25 +1014,8 @@ table.channels-table td:first-child{color:var(--accent-soft);font-family:'Fraunc
 
     </div>
 
-    <!-- ===== YOUTUBE CHANNELS WORKED WITH ===== -->
-    <div class="subhead" id="creators"><h3>Creators &amp; Influencers I’ve Worked With</h3><div class="rule"></div></div>
-    <div class="marquee"><div class="mq-track"><span>Indian Farmer</span><span>Indian Farmer Marathi</span><span>Desh Ki Jaan Hamare kisan</span><span>Interior Coach</span><span>RushLane</span><span>ShiftingGearsIn</span><span>Pitambari Group</span><span>Aushadhi Mandi Neemuch</span><span>Neemuch Mandi</span><span>andizzymag</span><span>sheelaambajaj</span><span>Indian Farmer</span><span>Indian Farmer Marathi</span><span>Desh Ki Jaan Hamare kisan</span><span>Interior Coach</span><span>RushLane</span><span>ShiftingGearsIn</span><span>Pitambari Group</span><span>Aushadhi Mandi Neemuch</span><span>Neemuch Mandi</span><span>andizzymag</span><span>sheelaambajaj</span></div></div>
-    <div class="channels-wrap"><table class="channels-table"><thead><tr><th>No.</th><th>Channel / Page</th><th>Platform</th><th>Link</th></tr></thead><tbody>
-<tr><td data-label="No.">01</td><td data-label="Channel / Page">Indian Farmer</td><td data-label="Platform">YouTube</td><td data-label="Link"><a href="https://www.youtube.com/@IndianFarmer" target="_blank" rel="noopener">youtube.com/@IndianFarmer</a></td></tr>
-<tr><td data-label="No.">02</td><td data-label="Channel / Page">Indian Farmer Marathi</td><td data-label="Platform">YouTube</td><td data-label="Link"><a href="https://www.youtube.com/@SantoshJadhav" target="_blank" rel="noopener">youtube.com/@SantoshJadhav</a></td></tr>
-<tr><td data-label="No.">03</td><td data-label="Channel / Page">Desh Ki Jaan Hamare kisan</td><td data-label="Platform">YouTube</td><td data-label="Link"><a href="https://www.youtube.com/@DeshKiJaanHamarekisan" target="_blank" rel="noopener">youtube.com/@DeshKiJaanHamarekisan</a></td></tr>
-<tr><td data-label="No.">04</td><td data-label="Channel / Page">Interior Coach</td><td data-label="Platform">YouTube</td><td data-label="Link"><a href="https://www.youtube.com/@interiorcoach" target="_blank" rel="noopener">youtube.com/@interiorcoach</a></td></tr>
-<tr><td data-label="No.">05</td><td data-label="Channel / Page">RushLane</td><td data-label="Platform">YouTube</td><td data-label="Link"><a href="https://www.youtube.com/@RushLaneNews" target="_blank" rel="noopener">youtube.com/@RushLaneNews</a></td></tr>
-<tr><td data-label="No.">06</td><td data-label="Channel / Page">ShiftingGearsIn</td><td data-label="Platform">YouTube</td><td data-label="Link"><a href="https://www.youtube.com/@ShiftingGearsIn" target="_blank" rel="noopener">youtube.com/@ShiftingGearsIn</a></td></tr>
-<tr><td data-label="No.">07</td><td data-label="Channel / Page">Pitambari Group</td><td data-label="Platform">YouTube</td><td data-label="Link"><a href="https://www.youtube.com/@PitambariGroup" target="_blank" rel="noopener">youtube.com/@PitambariGroup</a></td></tr>
-<tr><td data-label="No.">08</td><td data-label="Channel / Page">Aushadhi Mandi Neemuch</td><td data-label="Platform">YouTube</td><td data-label="Link"><a href="https://www.youtube.com/@%E0%A4%A8%E0%A5%80%E0%A4%AE%E0%A4%9A%E0%A4%94%E0%A4%B7%E0%A4%A7%E0%A4%BF%E0%A4%AE%E0%A4%82%E0%A4%A1%E0%A5%80%E0%A4%AD%E0%A4%BE%E0%A4%B5" target="_blank" rel="noopener">youtube.com/@नीमचऔषधिमंडीभाव</a></td></tr>
-<tr><td data-label="No.">09</td><td data-label="Channel / Page">Neemuch Mandi</td><td data-label="Platform">YouTube</td><td data-label="Link"><a href="https://www.youtube.com/@NeemuchMandiOfficial" target="_blank" rel="noopener">youtube.com/@NeemuchMandiOfficial</a></td></tr>
-<tr><td data-label="No.">10</td><td data-label="Channel / Page">andizzymag</td><td data-label="Platform">Instagram</td><td data-label="Link"><a href="https://www.instagram.com/andizzymag/?hl=en" target="_blank" rel="noopener">instagram.com/andizzymag</a></td></tr>
-<tr><td data-label="No.">11</td><td data-label="Channel / Page">sheelaambajaj</td><td data-label="Platform">Instagram</td><td data-label="Link"><a href="https://www.instagram.com/sheelaambajaj/?hl=en" target="_blank" rel="noopener">instagram.com/sheelaambajaj</a></td></tr>
-</tbody></table></div>
-    <p class="more-note">✦ 10+ More Channels &amp; 25+ Project-Based Clients</p>
-
-  </div>
+ 
+    
 </section>
 
 <section class="experience" id="experience">
@@ -982,6 +1098,38 @@ tv.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx
 go(0);auto();
 })();
 </script>
+<script>
+(function(){
+  var loader = document.getElementById('loader');
+  var pct = document.getElementById('loaderPct');
+  var MIN_TIME = 3500;               // loader shows for 3.5 seconds (change as you like)
+  var start = performance.now();
+  document.body.classList.add('loading');
 
+  // Percentage counter synced with the bar
+  (function tick(now){
+    var p = Math.min((now - start) / (MIN_TIME - 100), 1);
+    var eased = 1 - Math.pow(1 - p, 2);
+    pct.textContent = Math.round(eased * 100) + '%';
+    if (p < 1) requestAnimationFrame(tick);
+  })(start);
+
+  function hideLoader(){
+    loader.classList.add('hide');
+    document.body.classList.remove('loading');
+    setTimeout(function(){ if (loader.parentNode) loader.parentNode.removeChild(loader); }, 1000);
+  }
+
+  var pageReady = false, timeDone = false;
+  function tryHide(){ if (pageReady && timeDone) hideLoader(); }
+
+  setTimeout(function(){ timeDone = true; tryHide(); }, MIN_TIME);
+  if (document.readyState === 'complete') { pageReady = true; }
+  else { window.addEventListener('load', function(){ pageReady = true; tryHide(); }); }
+
+  // Safety net: never let the loader get stuck
+  setTimeout(hideLoader, 7000);
+})();
+</script>
 </body>
 </html>
